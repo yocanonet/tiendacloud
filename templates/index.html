@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TiendaCloud | Catálogo</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: #f3f5f9; color: #1f2933; }
+    header { background: #0b3d91; color: #fff; padding: 18px 24px; }
+    header h1 { margin: 0; font-size: 24px; }
+    header p { margin: 4px 0 0; opacity: .85; font-size: 14px; }
+    .barra { display: flex; gap: 10px; flex-wrap: wrap; padding: 16px 24px; background: #fff; border-bottom: 1px solid #dde3ea; }
+    .barra input, .barra select { padding: 9px 12px; border: 1px solid #c5ced8; border-radius: 6px; font-size: 14px; }
+    .barra input { flex: 1; min-width: 200px; }
+    main { padding: 20px 24px; }
+    #resumen { font-size: 14px; color: #52606d; margin-bottom: 12px; }
+    .grilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+    .tarjeta { background: #fff; border: 1px solid #dde3ea; border-radius: 10px; padding: 16px; }
+    .tarjeta .cat { font-size: 12px; color: #0b3d91; font-weight: 600; text-transform: uppercase; }
+    .tarjeta h3 { margin: 6px 0 10px; font-size: 16px; }
+    .tarjeta .precio { font-size: 20px; font-weight: 700; }
+    .tarjeta .stock { font-size: 13px; color: #52606d; margin-top: 4px; }
+    footer { margin: 24px; padding: 12px 16px; background: #e4ecf7; border-radius: 8px; font-size: 13px; color: #243b53; }
+    footer code { background: #fff; padding: 2px 6px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>TiendaCloud</h1>
+    <p>Catálogo de productos tecnológicos desplegado en Microsoft Azure</p>
+  </header>
+
+  <div class="barra">
+    <input id="busqueda" type="text" placeholder="Buscar producto...">
+    <select id="categoria">
+      <option value="">Todas las categorías</option>
+      {% for c in categorias %}<option value="{{ c }}">{{ c }}</option>{% endfor %}
+    </select>
+  </div>
+
+  <main>
+    <div id="resumen">Cargando productos...</div>
+    <div id="grilla" class="grilla"></div>
+  </main>
+
+  <footer>
+    Página servida por la réplica <code>{{ replica }}</code> · versión <code>{{ version }}</code> ·
+    última consulta atendida por <code id="replica-api">-</code>
+  </footer>
+
+  <script>
+    const busqueda = document.getElementById("busqueda");
+    const categoria = document.getElementById("categoria");
+
+    async function cargar() {
+      const params = new URLSearchParams({ q: busqueda.value, categoria: categoria.value });
+      try {
+        const r = await fetch("/api/productos?" + params);
+        const datos = await r.json();
+        document.getElementById("replica-api").textContent = r.headers.get("X-Replica") || "-";
+        document.getElementById("resumen").textContent = datos.total + " producto(s) encontrado(s)";
+        document.getElementById("grilla").innerHTML = datos.productos.map(p => `
+          <div class="tarjeta">
+            <div class="cat">${p.categoria}</div>
+            <h3>${p.nombre}</h3>
+            <div class="precio">S/${p.precio.toLocaleString("es-PE")}</div>
+            <div class="stock">Stock: ${p.stock} unidades</div>
+          </div>`).join("");
+      } catch (e) {
+        document.getElementById("resumen").textContent = "No se pudo cargar el catálogo. Intenta de nuevo.";
+      }
+    }
+
+    busqueda.addEventListener("input", cargar);
+    categoria.addEventListener("change", cargar);
+    cargar();
+  </script>
+</body>
+</html>
