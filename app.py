@@ -10,15 +10,17 @@ import signal
 import socket
 import threading
 import time
+import uuid
 from datetime import datetime, timezone
 
 from flask import Flask, jsonify, render_template, request
 
 app = Flask(__name__)
 
-# Nombre de la réplica (contenedor) que atiende la petición.
-# En Azure Container Apps el hostname es el nombre de la réplica.
-REPLICA = socket.gethostname()
+# Identificador de la réplica (contenedor) que atiende la petición.
+# Azure Container Apps entrega el nombre de la réplica en CONTAINER_APP_REPLICA_NAME.
+# Si no existe, se usa el hostname más un código aleatorio creado al iniciar el contenedor.
+REPLICA = os.environ.get("CONTAINER_APP_REPLICA_NAME") or f"{socket.gethostname()}-{uuid.uuid4().hex[:6]}"
 VERSION = os.environ.get("APP_VERSION", "local")[:7]
 CLAVE_DEMO = os.environ.get("CLAVE_DEMO", "")
 INICIO = time.time()

@@ -24,4 +24,4 @@ USER appuser
 EXPOSE 8080
 
 # Gunicorn es el servidor web de producción: 2 procesos con 4 hilos cada uno
-CMD ["gunicorn", "--bind", "0.0.0.0:8080", "--workers", "2", "--threads", "4", "--access-logfile", "-", "app:app"]
+CMD ["gunicorn", "--bind", "0.0.0.0:8080", "--workers", "2", "--threads", "4", "--preload", "--access-logfile", "-", "app:app"]
