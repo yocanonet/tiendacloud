@@ -3,77 +3,230 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TiendaCloud | Catálogo</title>
+  <title>TiendaCloud | Tecnología</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --azul: #13294b;
+      --azul-claro: #2a4a7f;
+      --naranja: #f26b1d;
+      --amarillo: #ffd23f;
+      --gris: #f2f3f5;
+      --borde: #e2e5ea;
+      --texto: #1d2430;
+      --suave: #6b7483;
+    }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: #f3f5f9; color: #1f2933; }
-    header { background: #0b3d91; color: #fff; padding: 18px 24px; }
-    header h1 { margin: 0; font-size: 24px; }
-    header p { margin: 4px 0 0; opacity: .85; font-size: 14px; }
-    .barra { display: flex; gap: 10px; flex-wrap: wrap; padding: 16px 24px; background: #fff; border-bottom: 1px solid #dde3ea; }
-    .barra input, .barra select { padding: 9px 12px; border: 1px solid #c5ced8; border-radius: 6px; font-size: 14px; }
-    .barra input { flex: 1; min-width: 200px; }
-    main { padding: 20px 24px; }
-    #resumen { font-size: 14px; color: #52606d; margin-bottom: 12px; }
-    .grilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
-    .tarjeta { background: #fff; border: 1px solid #dde3ea; border-radius: 10px; padding: 16px; }
-    .tarjeta .cat { font-size: 12px; color: #0b3d91; font-weight: 600; text-transform: uppercase; }
-    .tarjeta h3 { margin: 6px 0 10px; font-size: 16px; }
-    .tarjeta .precio { font-size: 20px; font-weight: 700; }
-    .tarjeta .stock { font-size: 13px; color: #52606d; margin-top: 4px; }
-    footer { margin: 24px; padding: 12px 16px; background: #e4ecf7; border-radius: 8px; font-size: 13px; color: #243b53; }
-    footer code { background: #fff; padding: 2px 6px; border-radius: 4px; }
+    body { margin: 0; font-family: "Barlow", "Segoe UI", Arial, sans-serif; background: #fff; color: var(--texto); font-size: 15px; }
+    svg.ico { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* Franja superior */
+    .franja { background: var(--azul); color: #c9d3e3; font-size: 13px; padding: 7px 32px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .franja b { color: #fff; font-weight: 600; }
+
+    /* Encabezado */
+    header { display: flex; align-items: center; gap: 24px; padding: 16px 32px; border-bottom: 1px solid var(--borde); }
+    .logo { font-size: 26px; font-weight: 800; color: var(--azul); letter-spacing: -.5px; white-space: nowrap; }
+    .logo span { color: var(--naranja); }
+    .buscador { flex: 1; display: flex; align-items: center; border: 2px solid var(--azul); border-radius: 4px; overflow: hidden; max-width: 640px; }
+    .buscador input { flex: 1; border: 0; padding: 10px 12px; font-size: 15px; font-family: inherit; outline: none; }
+    .buscador div { background: var(--azul); color: #fff; padding: 9px 14px; display: flex; }
+    .carrito { margin-left: auto; display: flex; align-items: center; gap: 8px; color: var(--azul); font-weight: 600; white-space: nowrap; }
+    .carrito .ico { width: 26px; height: 26px; }
+    .carrito b { background: var(--naranja); color: #fff; font-size: 12px; border-radius: 3px; padding: 1px 6px; }
+
+    /* Menú de categorías */
+    nav { display: flex; gap: 4px; padding: 0 32px; border-bottom: 1px solid var(--borde); overflow-x: auto; }
+    nav button { background: none; border: 0; border-bottom: 3px solid transparent; padding: 12px 14px; font-family: inherit; font-size: 15px; font-weight: 500; color: var(--texto); cursor: pointer; white-space: nowrap; }
+    nav button:hover { color: var(--naranja); }
+    nav button.activa { border-bottom-color: var(--naranja); color: var(--azul); font-weight: 700; }
+
+    /* Banner de campaña */
+    .banner { margin: 24px 32px 0; background: var(--azul); color: #fff; padding: 28px 32px; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; border-radius: 4px; }
+    .banner .etiqueta { display: inline-block; background: var(--naranja); font-size: 12px; font-weight: 700; padding: 3px 8px; letter-spacing: .5px; }
+    .banner h2 { margin: 10px 0 4px; font-size: 40px; font-weight: 800; letter-spacing: -.5px; line-height: 1; }
+    .banner h2 em { font-style: normal; color: var(--amarillo); }
+    .banner p { margin: 0; color: #c9d3e3; }
+    .beneficios { display: flex; gap: 28px; flex-wrap: wrap; }
+    .beneficios div { display: flex; align-items: center; gap: 10px; font-size: 14px; color: #dfe6f1; }
+    .beneficios .ico { width: 26px; height: 26px; color: var(--amarillo); }
+
+    /* Barra de resultados */
+    .resultados { display: flex; justify-content: space-between; align-items: center; padding: 22px 32px 12px; gap: 12px; flex-wrap: wrap; }
+    .resultados h3 { margin: 0; font-size: 20px; color: var(--azul); }
+    #resumen { color: var(--suave); font-size: 14px; margin-left: 8px; font-weight: 400; }
+    .resultados select { font-family: inherit; font-size: 14px; padding: 7px 10px; border: 1px solid var(--borde); border-radius: 4px; background: #fff; }
+
+    /* Productos */
+    main { padding: 0 32px 8px; }
+    .grilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0; border-top: 1px solid var(--borde); border-left: 1px solid var(--borde); }
+    .tarjeta { border-right: 1px solid var(--borde); border-bottom: 1px solid var(--borde); padding: 16px; display: flex; flex-direction: column; background: #fff; }
+    .tarjeta:hover { box-shadow: inset 0 0 0 1px var(--azul-claro); }
+    .imagen { background: var(--gris); height: 130px; display: grid; place-items: center; color: var(--azul-claro); position: relative; margin-bottom: 12px; }
+    .imagen .ico { width: 58px; height: 58px; stroke-width: 1.2; }
+    .descuento { position: absolute; top: 0; left: 0; background: var(--naranja); color: #fff; font-size: 13px; font-weight: 700; padding: 3px 8px; }
+    .marca { font-size: 12px; font-weight: 700; color: var(--suave); text-transform: uppercase; letter-spacing: .6px; }
+    .tarjeta h4 { margin: 3px 0 10px; font-size: 15px; font-weight: 600; line-height: 1.3; flex: 1; }
+    .antes { font-size: 13px; color: var(--suave); }
+    .antes s { margin-left: 4px; }
+    .precio { font-size: 24px; font-weight: 800; color: var(--naranja); line-height: 1.1; }
+    .stock { font-size: 13px; color: var(--suave); margin: 4px 0 12px; }
+    .stock.bajo { color: #c0392b; font-weight: 600; }
+    .boton { border: 1px solid var(--azul); background: #fff; color: var(--azul); border-radius: 4px; padding: 9px; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .boton:hover { background: var(--azul); color: #fff; }
+    .boton .ico { width: 17px; height: 17px; }
+
+    /* Pie técnico */
+    footer { margin: 28px 32px 24px; padding: 12px 16px; border: 1px dashed #b8c2d1; border-radius: 4px; font-size: 13px; color: var(--suave); display: flex; gap: 20px; flex-wrap: wrap; }
+    footer strong { color: var(--azul); }
+    footer code { font-family: Consolas, monospace; background: var(--gris); color: var(--azul); padding: 2px 6px; border-radius: 3px; }
+
+    .aviso { position: fixed; bottom: 20px; right: 20px; background: var(--azul); color: #fff; padding: 12px 16px; border-left: 4px solid var(--naranja); font-size: 14px; opacity: 0; transform: translateY(10px); transition: all .2s; }
+    .aviso.visible { opacity: 1; transform: translateY(0); }
   </style>
 </head>
 <body>
+  <div class="franja">
+    <span><b>Envío gratis</b> en Lima por compras desde S/199</span>
+    <span>Recojo en tienda sin costo &nbsp;|&nbsp; Pago con tarjeta, Yape o Plin</span>
+  </div>
+
   <header>
-    <h1>TiendaCloud</h1>
-    <p>Catálogo de productos tecnológicos desplegado en Microsoft Azure</p>
+    <div class="logo">tienda<span>cloud</span></div>
+    <div class="buscador">
+      <input id="busqueda" type="text" placeholder="¿Qué estás buscando?">
+      <div><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></div>
+    </div>
+    <div class="carrito">
+      <svg class="ico" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/><path d="M3 4h2l2.4 11h10.8l2-8H6.2"/></svg>
+      Carrito <b id="contador">0</b>
+    </div>
   </header>
 
-  <div class="barra">
-    <input id="busqueda" type="text" placeholder="Buscar producto...">
-    <select id="categoria">
-      <option value="">Todas las categorías</option>
-      {% for c in categorias %}<option value="{{ c }}">{{ c }}</option>{% endfor %}
+  <nav id="menu">
+    <button class="activa" data-cat="">Todo</button>
+    {% for c in categorias %}<button data-cat="{{ c }}">{{ c }}</button>{% endfor %}
+  </nav>
+
+  <section class="banner">
+    <div>
+      <span class="etiqueta">SOLO ESTA SEMANA</span>
+      <h2>Cyber <em>Wow</em></h2>
+      <p>Descuentos de 10% a 20% en laptops, monitores y accesorios.</p>
+    </div>
+    <div class="beneficios">
+      <div><svg class="ico" viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg>Despacho en 24h</div>
+      <div><svg class="ico" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Garantía de 12 meses</div>
+    </div>
+  </section>
+
+  <div class="resultados">
+    <h3>Productos <span id="resumen"></span></h3>
+    <select id="orden">
+      <option value="">Ordenar por: Destacados</option>
+      <option value="menor">Precio: menor a mayor</option>
+      <option value="mayor">Precio: mayor a menor</option>
     </select>
   </div>
 
   <main>
-    <div id="resumen">Cargando productos...</div>
     <div id="grilla" class="grilla"></div>
   </main>
 
   <footer>
-    Página servida por la réplica <code>{{ replica }}</code> · versión <code>{{ version }}</code> ·
-    última consulta atendida por <code id="replica-api">-</code>
+    <span>Desplegado en <strong>Microsoft Azure Container Apps</strong> (Brazil South)</span>
+    <span>Réplica que sirvió la página: <code>{{ replica }}</code></span>
+    <span>Versión: <code>{{ version }}</code></span>
+    <span>Última consulta atendida por: <code id="replica-api">-</code></span>
   </footer>
 
+  <div class="aviso" id="aviso"></div>
+
   <script>
+    // Íconos de línea por tipo de producto
+    const ICONOS = {
+      laptop: '<rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/>',
+      mouse: '<rect x="7" y="3" width="10" height="18" rx="5"/><path d="M12 7v3"/>',
+      teclado: '<rect x="2" y="6" width="20" height="12" rx="1.5"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>',
+      audifonos: '<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1"/><rect x="17" y="14" width="4" height="6" rx="1"/>',
+      monitor: '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M9 20h6M12 16v4"/>',
+      disco: '<rect x="3" y="7" width="18" height="10" rx="1.5"/><path d="M7 12h.01M11 12h6"/>',
+      usb: '<rect x="8" y="9" width="8" height="12" rx="1.5"/><path d="M10 9V4h4v5"/>',
+      router: '<rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 16.5h.01M11 16.5h.01M8.5 9.5a5 5 0 0 1 7 0M6 7a8.5 8.5 0 0 1 12 0"/>',
+      wifi: '<path d="M4.5 10a11 11 0 0 1 15 0M7.5 13.5a6.5 6.5 0 0 1 9 0M12 18h.01"/>'
+    };
+    const CARRITO = '<svg class="ico" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/><path d="M3 4h2l2.4 11h10.8l2-8H6.2"/></svg>';
+    const MARCAS = ["Lenovo", "HP", "ASUS", "Logitech", "Redragon", "HyperX", "Samsung", "LG", "Kingston", "SanDisk", "TP-Link"];
+    const DESCUENTOS = [10, 15, 20];
+
+    function icono(nombre) {
+      const n = nombre.toLowerCase();
+      const tipo = n.includes("laptop") ? "laptop" : n.includes("mouse") ? "mouse" : n.includes("teclado") ? "teclado"
+        : n.includes("audífonos") ? "audifonos" : n.includes("monitor") ? "monitor" : n.includes("ssd") ? "disco"
+        : n.includes("usb") ? "usb" : n.includes("router") ? "router" : "wifi";
+      return '<svg class="ico" viewBox="0 0 24 24">' + ICONOS[tipo] + '</svg>';
+    }
+    function marca(nombre) { return MARCAS.find(m => nombre.includes(m)) || ""; }
+    function soles(n) { return "S/" + n.toLocaleString("es-PE"); }
+
     const busqueda = document.getElementById("busqueda");
-    const categoria = document.getElementById("categoria");
+    const orden = document.getElementById("orden");
+    let categoria = "";
+    let enCarrito = 0;
 
     async function cargar() {
-      const params = new URLSearchParams({ q: busqueda.value, categoria: categoria.value });
+      const params = new URLSearchParams({ q: busqueda.value, categoria });
       try {
         const r = await fetch("/api/productos?" + params);
         const datos = await r.json();
         document.getElementById("replica-api").textContent = r.headers.get("X-Replica") || "-";
-        document.getElementById("resumen").textContent = datos.total + " producto(s) encontrado(s)";
-        document.getElementById("grilla").innerHTML = datos.productos.map(p => `
+        document.getElementById("resumen").textContent = "(" + datos.total + ")";
+        let lista = datos.productos;
+        if (orden.value === "menor") lista = [...lista].sort((a, b) => a.precio - b.precio);
+        if (orden.value === "mayor") lista = [...lista].sort((a, b) => b.precio - a.precio);
+        document.getElementById("grilla").innerHTML = lista.map(p => {
+          const dscto = DESCUENTOS[p.id % DESCUENTOS.length];
+          const antes = Math.round(p.precio / (1 - dscto / 100));
+          const bajo = p.stock <= 6;
+          return `
           <div class="tarjeta">
-            <div class="cat">${p.categoria}</div>
-            <h3>${p.nombre}</h3>
-            <div class="precio">S/${p.precio.toLocaleString("es-PE")}</div>
-            <div class="stock">Stock: ${p.stock} unidades</div>
-          </div>`).join("");
+            <div class="imagen"><span class="descuento">-${dscto}%</span>${icono(p.nombre)}</div>
+            <div class="marca">${marca(p.nombre)}</div>
+            <h4>${p.nombre}</h4>
+            <div class="antes">Antes <s>${soles(antes)}</s></div>
+            <div class="precio">${soles(p.precio)}</div>
+            <div class="stock ${bajo ? "bajo" : ""}">${bajo ? "Quedan " + p.stock + " unidades" : "Stock disponible: " + p.stock}</div>
+            <button class="boton" data-nombre="${p.nombre.replace(/"/g, "&quot;")}">${CARRITO} Agregar</button>
+          </div>`;
+        }).join("");
       } catch (e) {
-        document.getElementById("resumen").textContent = "No se pudo cargar el catálogo. Intenta de nuevo.";
+        document.getElementById("resumen").textContent = "";
+        document.getElementById("grilla").innerHTML = "<p>No se pudo cargar el catálogo. Intenta de nuevo.</p>";
       }
     }
 
+    document.getElementById("grilla").addEventListener("click", e => {
+      const boton = e.target.closest(".boton");
+      if (!boton) return;
+      enCarrito++;
+      document.getElementById("contador").textContent = enCarrito;
+      const aviso = document.getElementById("aviso");
+      aviso.textContent = boton.dataset.nombre + " se agregó al carrito";
+      aviso.classList.add("visible");
+      clearTimeout(aviso.t);
+      aviso.t = setTimeout(() => aviso.classList.remove("visible"), 1800);
+    });
+
+    document.getElementById("menu").addEventListener("click", e => {
+      if (e.target.tagName !== "BUTTON") return;
+      document.querySelectorAll("#menu button").forEach(b => b.classList.remove("activa"));
+      e.target.classList.add("activa");
+      categoria = e.target.dataset.cat;
+      cargar();
+    });
     busqueda.addEventListener("input", cargar);
-    categoria.addEventListener("change", cargar);
+    orden.addEventListener("change", cargar);
     cargar();
   </script>
 </body>
